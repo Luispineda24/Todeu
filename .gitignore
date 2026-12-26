@@ -1,0 +1,16 @@
+node_modules/
+.expo/
+dist/
+/ios
+/android
+expo-env.d.ts
+supabase/.temp/
+supabase/.branches/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.env*
+!.env.ejemplo
+.DS_Store

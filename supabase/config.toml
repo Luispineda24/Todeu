@@ -1,0 +1,25 @@
+# Supabase en tu computador, para desarrollar. No afecta un proyecto en la nube.
+project_id = "todeu"
+
+[auth]
+site_url = "todeu://cuenta"
+# exp:// es para Expo Go.
+additional_redirect_urls = ["todeu://**", "exp://**"]
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+otp_length = 6
+
+# Los tres correos envían el código en vez de un enlace.
+[auth.email.template.magic_link]
+subject = "Tu código para entrar a Todeu"
+content_path = "./supabase/templates/codigo.html"
+
+[auth.email.template.confirmation]
+subject = "Tu código para entrar a Todeu"
+content_path = "./supabase/templates/codigo.html"
+
+[auth.email.template.email_change]
+subject = "Tu código para agregar este correo"
+content_path = "./supabase/templates/codigo.html"

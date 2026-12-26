@@ -1,0 +1,9 @@
+{
+  "cli": { "appVersionSource": "remote" },
+  "build": {
+    "desarrollo": { "developmentClient": true, "distribution": "internal" },
+    "pruebas": { "distribution": "internal" },
+    "produccion": { "autoIncrement": true }
+  },
+  "submit": { "produccion": {} }
+}
