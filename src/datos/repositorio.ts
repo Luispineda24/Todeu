@@ -1,3 +1,4 @@
+import { planCuotas, terminosDe, type Acuerdo } from '../dominio/acuerdo';
 import { VERSION_COPIA, type Copia } from '../dominio/copia';
 import { aDate, mesSiguiente } from '../dominio/fechas';
 import {
@@ -59,6 +60,7 @@ const MIGRACIONES = [
      pagada_en TEXT
    );
    CREATE INDEX partes_division ON partes (division_id, orden);`,
+  'ALTER TABLE pagos ADD COLUMN acuerdo TEXT;',
 ];
 
 interface Fila {
@@ -76,6 +78,7 @@ interface Fila {
   pagado_en: string | null;
   pagado_cop: number | null;
   origen: string | null;
+  acuerdo: string | null;
   creado_en: string;
 }
 
@@ -111,6 +114,7 @@ const aPago = (f: Fila): Pago => ({
   pagadoEn: f.pagado_en,
   pagadoCop: f.pagado_cop,
   origen: f.origen,
+  acuerdo: f.acuerdo,
   creadoEn: f.creado_en,
 });
 
@@ -126,11 +130,11 @@ export function crearRepositorio(base: Base, nuevoId: () => string) {
   async function insertar(p: Pago) {
     await base.correr(
       `INSERT INTO pagos (id, nombre, categoria, monto, moneda, vence, repite, dia_ancla,
-         referencia, enlace, posponer_a, pagado_en, pagado_cop, origen, creado_en)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         referencia, enlace, posponer_a, pagado_en, pagado_cop, origen, acuerdo, creado_en)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         p.id, p.nombre, p.categoria, p.monto, p.moneda, p.vence, p.repite ? 1 : 0, p.diaAncla,
-        p.referencia, p.enlace, p.posponerA, p.pagadoEn, p.pagadoCop, p.origen, p.creadoEn,
+        p.referencia, p.enlace, p.posponerA, p.pagadoEn, p.pagadoCop, p.origen, p.acuerdo, p.creadoEn,
       ],
     );
   }
@@ -212,6 +216,7 @@ export function crearRepositorio(base: Base, nuevoId: () => string) {
         pagadoEn: null,
         pagadoCop: null,
         origen: null,
+        acuerdo: null,
         creadoEn: ahora.toISOString(),
       });
       return id;
@@ -229,6 +234,44 @@ export function crearRepositorio(base: Base, nuevoId: () => string) {
           datos.referencia, datos.enlace, cambioFecha ? null : pago.posponerA, pago.id,
         ],
       );
+    },
+
+    /**
+     * Convierte un pago en las cuotas que se acordaron. Devuelve si cambió algo:
+     * no toca lo que ya se aplicó, se pagó o se borró.
+     */
+    async aplicarAcuerdo(a: Acuerdo, ahora: Date): Promise<boolean> {
+      const terminos = terminosDe(a);
+      const pago = (await leerPagos()).find((p) => p.id === a.pagoId);
+      if (!terminos || !pago || pago.pagadoEn || pago.acuerdo === a.id) return false;
+      const plan = planCuotas(terminos);
+      const nombre = (i: number) => (plan.length > 1 ? `${pago.nombre} (${i + 1} de ${plan.length})` : pago.nombre);
+      await base.enTransaccion(async () => {
+        await base.correr(
+          `UPDATE pagos SET nombre = ?, monto = ?, moneda = 'COP', vence = ?, repite = 0,
+             dia_ancla = ?, posponer_a = NULL, acuerdo = ? WHERE id = ?`,
+          [nombre(0), plan[0].monto, plan[0].fecha, dia(plan[0].fecha), a.id, pago.id],
+        );
+        for (const [i, cuota] of plan.entries()) {
+          if (i === 0) continue;
+          await insertar({
+            ...pago,
+            // El mismo identificador en cualquier celular: así no se duplican al juntar copias.
+            id: `${a.id}-${i + 1}`,
+            nombre: nombre(i),
+            monto: cuota.monto,
+            moneda: 'COP',
+            vence: cuota.fecha,
+            repite: false,
+            diaAncla: dia(cuota.fecha),
+            posponerA: null,
+            origen: null,
+            acuerdo: a.id,
+            creadoEn: ahora.toISOString(),
+          });
+        }
+      });
+      return true;
     },
 
     /** Marca el pago y, si se repite, deja listo el del mes siguiente. */

@@ -25,6 +25,8 @@ export interface Pago {
   pagadoCop: number | null;
   /** Pago del mes anterior que creó este. */
   origen: string | null;
+  /** Acuerdo que ya definió su valor y su fecha. */
+  acuerdo: string | null;
   creadoEn: string;
 }
 
@@ -68,6 +70,8 @@ export interface Ajustes {
   horaAviso: number;
   /** Opcional: lo que la persona tenía en ese momento. */
   saldo: { valor: number; momento: string } | null;
+  /** Cómo se presenta la persona en los enlaces que envía. */
+  miNombre: string;
 }
 
 export const AJUSTES_INICIALES: Ajustes = {
@@ -77,6 +81,7 @@ export const AJUSTES_INICIALES: Ajustes = {
   avisarDiaAntes: true,
   horaAviso: 8,
   saldo: null,
+  miNombre: '',
 };
 
 export interface Tasa {

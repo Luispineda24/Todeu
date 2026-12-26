@@ -8,6 +8,8 @@ const config: ExpoConfig = {
   slug: identidad.slug,
   scheme: identidad.esquema,
   version: identidad.version,
+  // Solo celular: la base de datos y los avisos no están preparados para web.
+  platforms: ['ios', 'android'],
   orientation: 'portrait',
   userInterfaceStyle: 'automatic',
   icon: './assets/icono.png',
@@ -31,6 +33,7 @@ const config: ExpoConfig = {
   plugins: [
     'expo-router',
     'expo-sqlite',
+    'expo-secure-store',
     [
       'expo-splash-screen',
       { image: './assets/inicio.png', imageWidth: 140, backgroundColor: '#1f3dd6' },

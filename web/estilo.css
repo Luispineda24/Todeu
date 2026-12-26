@@ -1,0 +1,36 @@
+:root {
+  color-scheme: light dark;
+  --cabecera: light-dark(#1f3dd6, #1c2f9e);
+  --fondo: light-dark(#ffffff, #10132b);
+  --texto: light-dark(#14183a, #f3f4fb);
+  --suave: light-dark(#4a4e6b, #b4b8d4);
+  --linea: light-dark(#e3e5f0, #2b3056);
+  --boton: light-dark(#eceef7, #232849);
+  --accion: light-dark(#1f3dd6, #3f5cf0);
+  --error: light-dark(#b3261e, #ffb0a8);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--cabecera); color: var(--texto); font: 17px/1.45 system-ui, sans-serif; }
+main { max-width: 520px; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; }
+header { padding: 32px 22px 22px; color: #fff; }
+h1 { margin: 0; font-size: 28px; line-height: 1.15; overflow-wrap: anywhere; }
+header p { margin: 6px 0 0; }
+p { margin: 0; }
+#nota { margin: 0 22px 22px; padding: 20px; background: #ffe15a; color: #14183a; border-radius: 4px 4px 28px 4px; }
+#que { font-size: 24px; line-height: 1.2; font-weight: 800; overflow-wrap: anywhere; }
+#cuerpo { flex: 1; padding: 26px 22px; background: var(--fondo); border-radius: 24px 24px 0 0; display: flex; flex-direction: column; gap: 18px; }
+#mensaje:empty, #error:empty, #subtitulo:empty { display: none; }
+#total { font-size: 38px; font-weight: 800; line-height: 1.1; }
+ul { list-style: none; margin: 8px 0 0; padding: 0; }
+li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--linea); }
+li b { white-space: nowrap; }
+form, #decidir, #cada { display: flex; flex-direction: column; gap: 10px; }
+label { font-weight: 700; font-size: 16px; }
+input, select { width: 100%; min-height: 52px; padding: 0 14px; font: inherit; font-weight: 600; color: var(--texto); background: var(--fondo); border: 2px solid var(--texto); border-radius: 12px; }
+button { min-height: 54px; padding: 8px 16px; font: inherit; font-weight: 700; color: var(--texto); background: var(--boton); border: 0; border-radius: 16px; cursor: pointer; }
+button.principal { background: var(--accion); color: #fff; }
+button:disabled { opacity: .6; }
+:focus-visible { outline: 3px solid var(--accion); outline-offset: 2px; }
+#error { color: var(--error); font-weight: 600; }
+footer { padding: 18px 22px 28px; background: var(--fondo); color: var(--suave); font-size: 14px; }

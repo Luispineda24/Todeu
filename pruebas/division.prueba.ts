@@ -71,7 +71,7 @@ test('quien ya tenía la app conserva sus pagos al actualizar', async () => {
     AHORA,
   );
   // Deja la base como estaba en la versión anterior.
-  db.exec('DROP TABLE partes; DROP TABLE divisiones; PRAGMA user_version = 1');
+  db.exec('DROP TABLE partes; DROP TABLE divisiones; ALTER TABLE pagos DROP COLUMN acuerdo; PRAGMA user_version = 1');
   await abrir(db).preparar();
   assert.equal((await repo.pagos())[0].nombre, 'Luz');
   await repo.crearDivision(cena, AHORA);

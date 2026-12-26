@@ -23,6 +23,17 @@ export function textoDeError(error: unknown): Clave {
     case 'provider_disabled':
       return 'errorEntrada';
   }
+  switch (e?.message) {
+    case 'cambio':
+      return 'errorCambio';
+    case 'no_existe':
+      return 'errorNoExiste';
+    case 'incompleto':
+    case 'fecha':
+      return 'terminosIncompletos';
+    case 'muchos_cambios':
+      return 'errorEspera';
+  }
   if (e?.name === 'AuthRetryableFetchError' || /network|fetch/i.test(e?.message ?? '')) return 'errorConexion';
   return 'errorCuenta';
 }

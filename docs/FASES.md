@@ -39,9 +39,11 @@
 - [ ] Conectar Supabase en el Mac para desarrollar (`docs/SUPABASE.md`, parte A)
 - [ ] Crear el proyecto en la nube antes de que entren otras personas (parte B)
 
-## Fase 2C. Acuerdos entre personas
+## Fase 2C. Acuerdos entre personas (código listo, falta probar en celulares)
 
-- [ ] Acordar valor, fecha y cuotas desde una página web, sin instalar nada
+- [x] Acordar valor, fecha y cuotas desde una página web, sin instalar nada
+- [x] Aceptar, proponer otra cosa o cancelar; al quedar acordado se crean los pagos con sus avisos
+- [ ] Publicar la página web en internet (`docs/SUPABASE.md`, parte B)
 - [ ] Avisar dentro de la app a quien también la tiene
 
 ## Fase 3. Plus

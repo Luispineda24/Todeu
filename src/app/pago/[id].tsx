@@ -18,6 +18,7 @@ import {
 import { fechaEnFrase, fechaLarga, sumarDias } from '../../dominio/fechas';
 import type { Pago } from '../../dominio/tipos';
 import { t } from '../../idioma';
+import { useAcuerdos } from '../../nube/Acuerdos';
 import { useTema } from '../../tema/useTema';
 import { confirmar, intentar } from '../../ui/avisar';
 import { Boton, BotonIcono, Campo, Seccion } from '../../ui/controles';
@@ -26,6 +27,7 @@ import { Texto } from '../../ui/Texto';
 export default function DetallePago() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { pagos, hoy, borrar } = useDatos();
+  const { acuerdos, cancelar } = useAcuerdos();
   const { c } = useTema();
   const router = useRouter();
   const margen = useSafeAreaInsets();
@@ -81,6 +83,9 @@ export default function DetallePago() {
               texto={t('borrar')}
               onPress={() =>
                 confirmar(t('borrarPregunta', { nombre: pago.nombre }), t('borrarDetalle'), t('borrar'), () => {
+                  // El enlace deja de servir; si no hay red, vence solo.
+                  const abierto = acuerdos.find((a) => a.pagoId === pago.id && a.estado === 'abierto');
+                  if (abierto) cancelar(abierto).catch(console.warn);
                   void intentar(() => borrar(pago.id)).then((bien) => bien && salir());
                 })
               }
@@ -94,6 +99,8 @@ export default function DetallePago() {
 
 function PorPagar({ pago }: { pago: Pago }) {
   const { hoy, tasa, pagar, posponer } = useDatos();
+  const { disponible, acuerdos } = useAcuerdos();
+  const acuerdo = acuerdos.find((a) => a.pagoId === pago.id);
   const { c } = useTema();
   const router = useRouter();
   const [copiada, setCopiada] = useState(false);
@@ -144,6 +151,19 @@ function PorPagar({ pago }: { pago: Pago }) {
             onPress={() => void Clipboard.setStringAsync(pago.referencia).then(() => setCopiada(true))}
           />
         </View>
+      )}
+      {disponible && (acuerdo || (!pago.repite && pago.moneda === 'COP')) && (
+        <Boton
+          tipo={acuerdo?.estado === 'abierto' && acuerdo.turno === 'creador' ? 'accion' : 'suave'}
+          texto={
+            !acuerdo
+              ? t('acordarConPersona')
+              : acuerdo.estado === 'abierto' && acuerdo.turno === 'creador'
+                ? t('verPropuesta', { persona: acuerdo.para })
+                : t('verAcuerdo')
+          }
+          onPress={() => router.push({ pathname: '/acuerdo/[id]', params: { id: pago.id } })}
+        />
       )}
       <View style={s.grupo}>
         {pago.enlace ? (

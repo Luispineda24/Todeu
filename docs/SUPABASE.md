@@ -10,31 +10,36 @@ Hay dos caminos. Para desarrollar basta el primero; el segundo hace falta cuando
 
 No cuenta para el límite de proyectos de Supabase y no tiene el tope de correos de la nube.
 
-1. Instala y abre **OrbStack** o **Docker Desktop**.
-2. En la carpeta `todeu` corre `npx supabase start`. La primera vez descarga varios componentes y puede tardar. La tabla y las plantillas de correo se crean solas; no corras `supabase init`.
-3. Al terminar muestra una clave que empieza por `sb_publishable_`. Cópiala.
-4. Averigua la dirección de tu Mac en la red wifi: `ipconfig getifaddr en0`
-5. Corre `cp .env.ejemplo .env` y complétalo así, con tu dirección y tu clave:
+**La primera vez**
 
-```
-EXPO_PUBLIC_SUPABASE_URL=http://192.168.1.20:54321
-EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
-EXPO_PUBLIC_ENTRADAS=correo
-```
+1. Instala y abre **OrbStack** o **Docker Desktop**. Debe quedar abierto mientras desarrollas.
+2. En la carpeta del proyecto corre `npx supabase start`. La primera vez descarga varios componentes y puede tardar. Las tablas y los correos se crean solos; no corras `supabase init`.
+3. Corre `npm run local`. Busca la clave y la dirección de tu Mac en la wifi, y crea `.env` y `web/config.js`. No tienes que copiar nada a mano.
 
-6. Reinicia con `npx expo start --clear`.
-7. Entra en la app con cualquier correo, aunque sea inventado. El mensaje no sale a internet: abre `http://127.0.0.1:54324` en el Mac y copia el código.
+**Cada vez que desarrolles**
+
+1. `npx supabase start`
+2. En una terminal: `npm run pagina` (la página que abre la otra persona en un acuerdo)
+3. En otra terminal: `npx expo start --clear`
+
+**Comprobar que quedó bien**
+
+1. En la app, abre Ajustes y entra con cualquier correo, aunque sea inventado.
+2. El mensaje no sale a internet: abre `http://127.0.0.1:54324` en el Mac y copia el código.
+3. En `http://127.0.0.1:54323` debes ver las tablas `respaldos` y `acuerdos`.
 
 | Para | Comando o dirección |
 | --- | --- |
 | Ver la base de datos | `http://127.0.0.1:54323` |
 | Detener y conservar los datos | `npx supabase stop` |
+| Aplicar una migración nueva sin perder datos | `npx supabase migration up` |
 | Borrar todo y empezar de cero | `npx supabase db reset` |
 
 **Si algo falla**
 
 - *No hay conexión en el celular:* el celular y el Mac deben estar en la misma wifi. No uses `localhost` ni `127.0.0.1` en `.env`: en el celular eso apunta al propio celular.
-- *Dejó de conectar otro día:* la dirección del Mac pudo cambiar. Repite los pasos 4 a 6.
+- *Dejó de conectar otro día:* la dirección del Mac pudo cambiar. Corre `npm run local` y reinicia Expo con `--clear`.
+- *La página del acuerdo no abre en el celular:* revisa que `npm run pagina` siga corriendo y que el firewall del Mac permita conexiones a Node.
 - *Un puerto está ocupado:* tienes otro proyecto local abierto. Detenlo con `npx supabase stop` desde su carpeta.
 
 Úsalo solo en una wifi de confianza y con datos de prueba: las claves locales son conocidas.
@@ -46,7 +51,7 @@ El plan gratis permite dos proyectos activos y los pausados no cuentan. Si llega
 ## 1. Crear el proyecto
 
 1. Entra a [supabase.com](https://supabase.com), crea un proyecto y guarda la contraseña de la base en un lugar seguro.
-2. Abre **SQL Editor**, pega todo el contenido de `supabase/migrations/20261225000000_respaldos.sql` y ejecútalo una sola vez.
+2. Abre **SQL Editor**, ejecuta el contenido de cada archivo de `supabase/migrations`, en orden de nombre y una sola vez cada uno.
 
 ## 2. Conectar la app
 
@@ -55,6 +60,11 @@ El plan gratis permite dos proyectos activos y los pausados no cuentan. Si llega
 3. Reinicia con `npx expo start --clear`.
 
 La clave **secret** (o `service_role`) nunca va en la app ni en un chat: permite leer los datos de todos.
+
+4. Publica la carpeta `web` como sitio estático con https (Vercel, Netlify o Cloudflare Pages). Antes, copia `web/config.ejemplo.js` como `web/config.js` y pon los mismos dos datos.
+5. En `.env`, pon la dirección de ese sitio en `EXPO_PUBLIC_ENLACE_WEB`. Sin ella, la opción de acordar no aparece.
+
+`web/config.js` no se sube a git: publica la carpeta desde tu Mac o crea el archivo en el paso de publicación.
 
 ## 3. Entrar con correo
 
@@ -103,4 +113,5 @@ Cada mensaje de texto cuesta, así que déjalo para el final.
 ## Bueno saber
 
 - El plan gratis pausa el proyecto tras una semana sin uso.
+- Quien tenga el enlace de un acuerdo puede verlo y responderlo. Vence a los 90 días y se puede cancelar desde la app.
 - La base está protegida para que un usuario no lea ni cambie la copia de otro. Quien administra el proyecto de Supabase sí puede ver los datos: eso debe quedar claro en la política de privacidad.

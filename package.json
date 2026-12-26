@@ -12,7 +12,9 @@
     "ios": "expo run:ios",
     "revisar": "tsc --noEmit",
     "probar": "node --import tsx --test pruebas/*.prueba.ts",
-    "ajustar-versiones": "expo install --fix"
+    "ajustar-versiones": "expo install --fix",
+    "local": "node herramientas/local.mjs",
+    "pagina": "node herramientas/servir.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/onest": "^0.4.2",
@@ -26,6 +28,7 @@
     "expo-linking": "~58.0.0",
     "expo-notifications": "~58.1.11",
     "expo-router": "~58.1.2",
+    "expo-secure-store": "~58.0.4",
     "expo-splash-screen": "~58.0.0",
     "expo-sqlite": "~58.0.13",
     "expo-status-bar": "~58.0.6",

@@ -1,6 +1,6 @@
 import type { Ajustes, Division, Pago } from './tipos';
 
-export const VERSION_COPIA = 1;
+export const VERSION_COPIA = 2;
 
 export interface Copia {
   version: number;
@@ -18,7 +18,8 @@ export function leerCopia(datos: unknown): Copia {
     throw new Error('La copia no se puede leer');
   }
   if (c.version > VERSION_COPIA) throw new CopiaMasNueva();
-  return c as Copia;
+  // Las copias de la versión 1 no tenían acuerdos.
+  return { ...c, pagos: c.pagos.map((p) => ({ ...p, acuerdo: p.acuerdo ?? null })) } as Copia;
 }
 
 export function estaVacia(c: Copia): boolean {

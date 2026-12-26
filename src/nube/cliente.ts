@@ -1,9 +1,8 @@
-import 'expo-sqlite/localStorage/install';
-
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { AppState } from 'react-native';
 
 import type { Remoto } from './respaldo';
+import { sesionSegura } from './sesionSegura';
 
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const clave = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -19,7 +18,7 @@ export const supabase: SupabaseClient | null =
   url && clave
     ? createClient(url, clave, {
         auth: {
-          storage: localStorage,
+          storage: sesionSegura,
           autoRefreshToken: true,
           persistSession: true,
           detectSessionInUrl: false,

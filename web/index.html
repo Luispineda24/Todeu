@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src http: https:; base-uri 'none'; form-action 'none'">
+<title>Acuerdo en Todeu</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="titulo">Abriendo el acuerdo</h1>
+    <p id="subtitulo"></p>
+  </header>
+  <section id="nota" hidden>
+    <p id="que"></p>
+  </section>
+  <section id="cuerpo">
+    <p id="mensaje" role="status"></p>
+    <div id="propuesta" hidden>
+      <p id="total"></p>
+      <ul id="plan"></ul>
+    </div>
+    <div id="decidir" hidden>
+      <button id="aceptar" class="principal">Aceptar</button>
+      <button id="cambiar">Proponer otra cosa</button>
+    </div>
+    <form id="formulario" hidden novalidate>
+      <label for="monto">¿Cuánto es?</label>
+      <input id="monto" inputmode="numeric" autocomplete="off" placeholder="$ 0">
+      <label for="cuotas">¿En cuántos pagos?</label>
+      <select id="cuotas"></select>
+      <div id="cada" hidden>
+        <label for="frecuencia">¿Cada cuánto?</label>
+        <select id="frecuencia">
+          <option value="semanal">Cada semana</option>
+          <option value="quincenal">Cada 15 días</option>
+          <option value="mensual" selected>Cada mes</option>
+        </select>
+      </div>
+      <label for="primera" id="cuando">¿Cuándo se paga?</label>
+      <input id="primera" type="date">
+      <ul id="previo"></ul>
+      <button class="principal">Proponer así</button>
+      <button type="button" id="volver" hidden>Volver</button>
+    </form>
+    <p id="error" role="alert"></p>
+    <button id="reintentar" hidden>Intentar de nuevo</button>
+  </section>
+  <footer>Es un recordatorio entre las dos personas. Aquí no se paga nada ni se piden datos bancarios.</footer>
+</main>
+<script type="module" src="acuerdo.js"></script>
+</body>
+</html>

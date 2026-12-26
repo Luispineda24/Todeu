@@ -4,6 +4,8 @@ Todo lo que debes, en un solo lugar. App para personas en Colombia, hecha con Re
 
 ## Arrancar
 
+La cuenta y los acuerdos necesitan Supabase: ver [docs/SUPABASE.md](docs/SUPABASE.md). Sin configurarlo, el resto de la app funciona.
+
 Necesitas Node 22.13 o superior.
 
 ```bash
@@ -13,6 +15,8 @@ npm run probar           # pruebas de fechas, dinero, avisos y base de datos
 npm run revisar          # revisión de tipos
 npx expo start           # escanea el código con Expo Go
 ```
+
+Con `npx expo start` abierto: escanea el código con el celular, o presiona `i` para el simulador de iPhone o `a` para el emulador de Android. La tecla `w` (navegador) no aplica: la app es solo para celular.
 
 Prueba los avisos con una versión de desarrollo, no con Expo Go: `npm run ios` (Xcode 26.4 o superior) o `npm run android` (Android Studio).
 
@@ -36,6 +40,14 @@ Prueba los avisos con una versión de desarrollo, no con Expo Go: `npm run ios` 
 - `src/ui`: botones, campos, calendario y filas.
 - `src/dominio`: reglas puras, sin nada del celular. Es lo que cubren las pruebas.
 - `src/datos`: base de datos, TRM y avisos del celular.
+- `src/nube`: cuenta, copia de seguridad y acuerdos. Es lo único que habla con Supabase.
+- `src/idioma` y `src/tema`: textos y colores.
+- `supabase`: tablas, permisos y correos.
+- `web`: página que abre la otra persona para responder un acuerdo. Sin dependencias.
+- `herramientas`: configuración local. No van en la app.
+- `.github/workflows`: revisa tipos y pruebas en cada cambio a `main`.
+
+Las pantallas usan `datos` y `nube`; `dominio` no importa nada de las demás carpetas.
 
 ## Reglas que conviene respetar
 

@@ -10,6 +10,7 @@ import { agruparDivisiones, faltaPorCobrar } from '../dominio/division';
 import { agrupar, resumir } from '../dominio/resumen';
 import { CATEGORIAS, type Categoria, type Pago } from '../dominio/tipos';
 import { t } from '../idioma';
+import { useAcuerdos } from '../nube/Acuerdos';
 import { useTema } from '../tema/useTema';
 import { intentar } from '../ui/avisar';
 import { Boton, BotonIcono, Campo } from '../ui/controles';
@@ -19,6 +20,7 @@ import { Texto } from '../ui/Texto';
 
 export default function Inicio() {
   const { pagos, divisiones, hoy, tasa, ajustes, pagar, deshacer } = useDatos();
+  const { acuerdos } = useAcuerdos();
   const { c } = useTema();
   const router = useRouter();
   const margen = useSafeAreaInsets();
@@ -62,6 +64,11 @@ export default function Inicio() {
         ))}
       </View>
     );
+
+  const notaDe = (p: Pago) => {
+    const a = acuerdos.find((x) => x.pagoId === p.id && x.estado === 'abierto');
+    return a && t(a.turno === 'creador' ? 'personaRespondio' : 'esperandoA', { persona: a.para });
+  };
 
   const marcar = (p: Pago) => intentar(() => (p.pagadoEn ? deshacer(p.id) : pagar(p)));
   // Solo se muestran las categorías que la persona usa.
@@ -133,6 +140,7 @@ export default function Inicio() {
                 pago={p}
                 hoy={hoy}
                 tasa={tasa}
+                nota={notaDe(p)}
                 alMarcar={() => void marcar(p)}
                 alAbrir={() => router.push({ pathname: '/pago/[id]', params: { id: p.id } })}
               />

@@ -20,7 +20,7 @@ function pago(cambios: Partial<Pago>): Pago {
   return {
     id: 'x', nombre: 'Algo', categoria: 'casa', monto: null, moneda: 'COP', vence: null, repite: false,
     diaAncla: null, referencia: '', enlace: '', posponerA: null, pagadoEn: null, pagadoCop: null,
-    origen: null, creadoEn: '2026-12-01T00:00:00.000Z', ...cambios,
+    origen: null, acuerdo: null, creadoEn: '2026-12-01T00:00:00.000Z', ...cambios,
   };
 }
 

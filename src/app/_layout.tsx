@@ -12,10 +12,14 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { escucharAvisos } from '../datos/notificaciones';
 import { Proveedor, useDatos } from '../datos/Proveedor';
 import { t } from '../idioma';
+import { ProveedorAcuerdos } from '../nube/Acuerdos';
 import { ProveedorCuenta } from '../nube/Cuenta';
 import { useTema } from '../tema/useTema';
 import { Boton } from '../ui/controles';
+import { ErrorPantalla } from '../ui/ErrorPantalla';
 import { Texto } from '../ui/Texto';
+
+export { ErrorPantalla as ErrorBoundary };
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -31,7 +35,9 @@ export default function Raiz() {
     <SafeAreaProvider>
       <Proveedor>
         <ProveedorCuenta>
-          <Navegacion fuentesListas={fuentes || fallo !== null} />
+          <ProveedorAcuerdos>
+            <Navegacion fuentesListas={fuentes || fallo !== null} />
+          </ProveedorAcuerdos>
         </ProveedorCuenta>
       </Proveedor>
     </SafeAreaProvider>

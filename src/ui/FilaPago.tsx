@@ -12,11 +12,13 @@ interface Props {
   pago: Pago;
   hoy: Fecha;
   tasa: Tasa | null;
+  /** Algo que pide atención, como una propuesta por responder. */
+  nota?: string;
   alMarcar(): void;
   alAbrir(): void;
 }
 
-export function FilaPago({ pago, hoy, tasa, alMarcar, alAbrir }: Props) {
+export function FilaPago({ pago, hoy, tasa, nota, alMarcar, alAbrir }: Props) {
   const { c } = useTema();
   const pagado = pago.pagadoEn !== null;
   const pesos = pagado ? pago.pagadoCop : enPesos(pago, tasa);
@@ -63,6 +65,11 @@ export function FilaPago({ pago, hoy, tasa, alMarcar, alAbrir }: Props) {
           <Texto tam={13} color={vencido ? c.vencido : c.textoSuave}>
             {detalle}
           </Texto>
+          {nota && !pagado && (
+            <Texto tam={13} peso={700} color={c.enlace}>
+              {nota}
+            </Texto>
+          )}
         </View>
         <View style={falta && [s.etiqueta, { backgroundColor: c.pendiente }]}>
           <Texto
